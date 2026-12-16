@@ -1,0 +1,197 @@
+/* 404 · Glitch text
+   Monospace, scanlines and an RGB split that tears the numbers apart. */
+
+:root {
+  color-scheme: dark;
+  --bg: #07070c;
+  --bg-glow: #18183a;
+  --fg: #f4f4f8;
+  --muted: #b4b4c8;
+  --cyan: #1ff0ff;
+  --pink: #ff2bd6;
+  --font: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.25rem;
+  background: radial-gradient(ellipse at 50% 35%, var(--bg-glow) 0%, var(--bg) 65%);
+  color: var(--fg);
+  font-family: var(--font);
+  overflow-x: hidden;
+}
+
+/* CRT scanlines */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.04) 0 1px, transparent 1px 3px);
+  animation: flicker 6s infinite;
+}
+
+.screen {
+  width: min(100%, 40rem);
+  text-align: center;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 0 10px var(--pink);
+  animation: blink 1.2s steps(2, jump-none) infinite;
+}
+
+.title {
+  margin: 0;
+  line-height: 1;
+}
+
+.glitch {
+  position: relative;
+  display: inline-block;
+  font-size: clamp(6.5rem, 30vw, 15rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  text-shadow: 0 0 32px rgb(31 240 255 / 0.25);
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+}
+
+.glitch::before {
+  color: var(--cyan);
+  clip-path: inset(0 0 62% 0);
+  transform: translate(-4px, 0);
+  animation: tear-top 2.8s infinite steps(1, end);
+}
+
+.glitch::after {
+  color: var(--pink);
+  clip-path: inset(58% 0 0 0);
+  transform: translate(4px, 0);
+  animation: tear-bottom 3.4s infinite steps(1, end);
+}
+
+.lead {
+  margin: 1.25rem 0 0.5rem;
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.copy {
+  margin: 0 auto 2rem;
+  max-width: 34rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.4rem;
+  border: 2px solid var(--cyan);
+  color: var(--fg);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  background: rgb(31 240 255 / 0.08);
+  box-shadow: 4px 4px 0 var(--pink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.button:hover {
+  background: rgb(31 240 255 / 0.18);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--pink);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--fg);
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes tear-top {
+  0%   { clip-path: inset(0 0 62% 0); transform: translate(-4px, 0); }
+  12%  { clip-path: inset(10% 0 70% 0); transform: translate(-10px, -2px); }
+  14%  { clip-path: inset(40% 0 42% 0); transform: translate(8px, 0); }
+  16%  { clip-path: inset(0 0 62% 0); transform: translate(-4px, 0); }
+  58%  { clip-path: inset(22% 0 60% 0); transform: translate(12px, 1px); }
+  60%  { clip-path: inset(0 0 62% 0); transform: translate(-4px, 0); }
+  100% { clip-path: inset(0 0 62% 0); transform: translate(-4px, 0); }
+}
+
+@keyframes tear-bottom {
+  0%   { clip-path: inset(58% 0 0 0); transform: translate(4px, 0); }
+  30%  { clip-path: inset(70% 0 8% 0); transform: translate(12px, 2px); }
+  32%  { clip-path: inset(48% 0 30% 0); transform: translate(-9px, 0); }
+  34%  { clip-path: inset(58% 0 0 0); transform: translate(4px, 0); }
+  80%  { clip-path: inset(80% 0 2% 0); transform: translate(-12px, 0); }
+  82%  { clip-path: inset(58% 0 0 0); transform: translate(4px, 0); }
+  100% { clip-path: inset(58% 0 0 0); transform: translate(4px, 0); }
+}
+
+@keyframes blink {
+  50% { opacity: 0.2; }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  48% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
