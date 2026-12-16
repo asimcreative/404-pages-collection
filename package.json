@@ -1,0 +1,36 @@
+{
+  "name": "404-pages-collection",
+  "version": "1.0.0",
+  "description": "Twelve creative, accessible 404 error pages in plain HTML and modern CSS. Each one is a self-contained folder you can drop into any site. No frameworks, no CDN, no external requests.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "validate": "html-validate \"index.html\" \"pages/*/index.html\" \"gallery/template.html\"",
+    "test": "npm run validate && node scripts/build.mjs --check && node --test"
+  },
+  "keywords": [
+    "404-page",
+    "error-page",
+    "not-found",
+    "html-template",
+    "css",
+    "svg-animation",
+    "accessible",
+    "github-pages"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://asimcreative.github.io/404-pages-collection/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/404-pages-collection.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "html-validate": "^11.29.0"
+  }
+}
