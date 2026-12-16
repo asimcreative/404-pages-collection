@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · command not found</title>
+  <meta name="description" content="404: the requested path does not exist on this server. Type help in the terminal or go back to the home page.">
+  <meta name="theme-color" content="#0b0e14">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="wrap">
+    <section class="terminal" aria-labelledby="window-title">
+      <div class="bar">
+        <span class="lights" aria-hidden="true"><span></span><span></span><span></span></span>
+        <p class="bar-title" id="window-title">guest@server: ~/missing-page</p>
+      </div>
+
+      <div class="screen" id="screen">
+        <p class="line cmd" data-type><span class="ps1" aria-hidden="true">guest@server:~$</span> curl -I /this-page</p>
+        <p class="line out">Resolving route ......... <span class="ok">done</span></p>
+        <p class="line out">Looking up the file ...... <span class="bad">failed</span></p>
+        <h1 class="line out heading"><span class="bad">ERROR 404</span>: page not found</h1>
+        <p class="line out">The path you asked for does not exist on this server. It may have moved, or the link may contain a typo.</p>
+        <p class="line out muted">Type <kbd>help</kbd> to see available commands, or <kbd>cd ~</kbd> to go home.</p>
+
+        <div id="output" class="output" role="log" aria-live="polite"></div>
+
+        <form class="prompt" id="prompt" autocomplete="off">
+          <label for="command" class="ps1"><span aria-hidden="true">guest@server:~$</span><span class="sr-only">Type a command</span></label>
+          <input id="command" name="command" type="text" spellcheck="false" autocapitalize="off" enterkeyhint="send">
+          <button type="submit" class="run">Run <span aria-hidden="true">&#8629;</span></button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Point this link at your home page, for example href="/". The cd ~ command uses it too. -->
+    <p class="fallback">Not a terminal person? <a href="../../" id="home-link">Go to the home page</a></p>
+  </main>
+</body>
+</html>
