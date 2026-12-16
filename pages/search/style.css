@@ -1,0 +1,197 @@
+/* 404 · Search
+   A friendly illustration with a scanning magnifying glass and a real search form. */
+
+:root {
+  color-scheme: light;
+  --bg: #eef4ff;
+  --card: #ffffff;
+  --ink: #12203f;
+  --soft: #4a5878;
+  --blue: #2563eb;
+  --blue-dark: #1d4fd0;
+  --line: #cfdbf3;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 2rem 1rem;
+  background:
+    radial-gradient(circle at 0 0, #dfe9ff 0 22rem, transparent 22rem),
+    radial-gradient(circle at 100% 100%, #fff1d6 0 18rem, transparent 18rem),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+}
+
+.card {
+  width: min(100%, 36rem);
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: 0 30px 70px -30px rgb(18 32 63 / 0.3);
+  text-align: center;
+}
+
+.art {
+  display: block;
+  width: min(100%, 20rem);
+  height: auto;
+  margin: 0 auto 1rem;
+}
+
+.glass {
+  animation: scan 5s ease-in-out infinite;
+}
+
+.sparkles {
+  animation: twinkle 2.4s ease-in-out infinite alternate;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 5vw, 2.3rem);
+  letter-spacing: -0.02em;
+}
+
+.copy {
+  margin: 0.75rem auto 1.75rem;
+  max-width: 28rem;
+  color: var(--soft);
+  line-height: 1.6;
+}
+
+.search {
+  position: relative;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.4rem;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: #f8faff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgb(37 99 235 / 0.18);
+}
+
+.search-icon {
+  align-self: center;
+  flex: none;
+  margin-left: 0.6rem;
+  color: var(--soft);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.search input::placeholder {
+  color: #6b7898;
+}
+
+.search input:focus {
+  outline: none;
+}
+
+.search button {
+  flex: none;
+  padding: 0.7rem 1.2rem;
+  border: 0;
+  border-radius: 11px;
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.search button:hover {
+  background: var(--blue-dark);
+}
+
+.search button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.alt {
+  margin: 1.5rem 0 0;
+  color: var(--soft);
+}
+
+.alt a {
+  color: var(--blue-dark);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+.alt a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes scan {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-70px, 20px) rotate(-6deg); }
+  50% { transform: translate(-40px, -20px) rotate(4deg); }
+  75% { transform: translate(-6px, 18px) rotate(-3deg); }
+}
+
+@keyframes twinkle {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 420px) {
+  .search-icon {
+    display: none;
+  }
+
+  .search input {
+    padding-left: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
