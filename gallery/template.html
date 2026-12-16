@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Built by scripts/build.mjs from gallery/template.html, collection.json and pages/. Edit those sources and run npm run build. -->
+  <title>404 Pages Collection: 12 Creative HTML and CSS Error Pages</title>
+  <meta name="description" content="Twelve free, creative and accessible 404 error page templates in plain HTML and CSS: glitch, space, terminal, retro game, map, bilingual Urdu and more. Live previews and copy buttons.">
+  <link rel="canonical" href="https://asimcreative.github.io/404-pages-collection/">
+  <meta name="author" content="Muhammad Asim Saleem">
+  <meta name="theme-color" content="#fbf7f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121016" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="404 Pages Collection">
+  <meta property="og:title" content="404 Pages Collection: 12 Creative HTML and CSS Error Pages">
+  <meta property="og:description" content="Free, accessible 404 error page templates in plain HTML and CSS. Preview each one live and copy the code in one click.">
+  <meta property="og:url" content="https://asimcreative.github.io/404-pages-collection/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="404 Pages Collection: 12 Creative HTML and CSS Error Pages">
+  <meta name="twitter:description" content="Free, accessible 404 error page templates in plain HTML and CSS with live previews and copy buttons.">
+  <link rel="icon" href="gallery/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="gallery/gallery.css">
+  <script src="gallery/gallery.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#pages">Skip to the pages</a>
+
+  <header class="site-header">
+    <a class="brand" href="./">
+      <svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="8" fill="currentColor"/><text x="16" y="20" text-anchor="middle">404</text></svg>
+      <span>404 Pages</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#pages">Pages</a></li>
+        <li><a href="#how-to-use">How to use</a></li>
+        <li><a href="https://github.com/asimcreative/404-pages-collection">GitHub</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Free and open source · MIT</p>
+      <h1 id="hero-title">404 pages people <em>actually</em> enjoy getting lost on.</h1>
+      <p class="lead">{{COUNT}} creative, accessible error pages in plain HTML and modern CSS. Each one is a self-contained folder: preview it live, copy the code, point the home link at your site and you are done.</p>
+      <ul class="facts" aria-label="Collection facts">
+        <li><strong>{{COUNT}}</strong> pages</li>
+        <li><strong>0</strong> dependencies</li>
+        <li><strong>0</strong> external requests</li>
+        <li><strong>{{COUNT_JS}}</strong> need JavaScript</li>
+      </ul>
+    </section>
+
+    <section id="pages" class="pages" aria-labelledby="pages-title">
+      <div class="section-head">
+        <h2 id="pages-title">The pages</h2>
+        <div class="filters" role="group" aria-label="Filter pages by tag" hidden>
+          <button type="button" class="filter" data-tag="" aria-pressed="true">all</button>
+          {{FILTERS}}
+        </div>
+      </div>
+      <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
+
+      <div class="grid">
+{{CARDS}}
+      </div>
+    </section>
+
+    <section id="how-to-use" class="how" aria-labelledby="how-title">
+      <h2 id="how-title">How to use a page</h2>
+      <ol class="steps">
+        <li>
+          <h3>Pick and copy</h3>
+          <p>Use <strong>Copy single file</strong> for one ready-to-upload HTML file with the CSS (and JavaScript) inlined, or copy the HTML, CSS and JS separately.</p>
+        </li>
+        <li>
+          <h3>Point the home link</h3>
+          <p>Every page links to <code>../../</code> so the demo works here. Change it to <code>/</code> or your own home URL. Look for the comment above the link.</p>
+        </li>
+        <li>
+          <h3>Tell your server</h3>
+          <p>Save it as <code>404.html</code>. GitHub Pages and Netlify pick it up automatically; Apache uses <code>ErrorDocument 404 /404.html</code> and Nginx uses <code>error_page 404 /404.html;</code>.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a> · <a href="https://github.com/asimcreative/404-pages-collection">Source on GitHub</a> · MIT License</p>
+  </footer>
+
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+  <script type="application/json" id="sources">{{SOURCES}}</script>
+</body>
+</html>

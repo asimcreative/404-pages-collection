@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "glitch",
+    "title": "Glitch",
+    "description": "Monospace error screen with an RGB split that tears the numbers apart, CRT scanlines and a blinking status dot.",
+    "tags": ["dark", "animated", "css-only"]
+  },
+  {
+    "slug": "lost-in-space",
+    "title": "Lost in Space",
+    "description": "A waving astronaut drifts past a ringed planet under a twinkling star field drawn entirely with gradients.",
+    "tags": ["dark", "illustration", "animated", "css-only"]
+  },
+  {
+    "slug": "terminal",
+    "title": "Terminal",
+    "description": "A shell window replays the failed request, then accepts help, ls, whoami, clear and cd ~ to go home.",
+    "tags": ["dark", "developer", "interactive", "javascript"]
+  },
+  {
+    "slug": "minimal-type",
+    "title": "Minimal Typographic",
+    "description": "Editorial serif layout on paper and ink. One oversized number, two short columns, automatic dark mode.",
+    "tags": ["light", "dark", "typography", "css-only"]
+  },
+  {
+    "slug": "unplugged",
+    "title": "Unplugged",
+    "description": "Animated SVG plug and socket keep reaching for each other while sparks fly across the gap.",
+    "tags": ["light", "illustration", "animated", "css-only"]
+  },
+  {
+    "slug": "retro-game",
+    "title": "Retro Game",
+    "description": "8-bit HUD, pixel-art digits and characters, a blinking press start button and a scrolling brick floor.",
+    "tags": ["dark", "pixel-art", "animated", "css-only"]
+  },
+  {
+    "slug": "you-are-lost",
+    "title": "You Are Lost",
+    "description": "Full-bleed SVG city map with a marching route that ends at a question mark, plus a navigation-style card.",
+    "tags": ["light", "illustration", "animated", "css-only"]
+  },
+  {
+    "slug": "developer",
+    "title": "Developer",
+    "description": "Code editor mock-up with a JSON error response, the missing file in the explorer and a stack trace.",
+    "tags": ["light", "developer", "css-only"]
+  },
+  {
+    "slug": "bouncy",
+    "title": "Bouncy",
+    "description": "Three chunky digits bounce with squash and stretch on a sunny background. The zero has a face.",
+    "tags": ["light", "playful", "animated", "css-only"]
+  },
+  {
+    "slug": "gradient",
+    "title": "Gradient",
+    "description": "Slowly shifting mesh gradient made from blurred blobs, subtle grain and a frosted glass card.",
+    "tags": ["dark", "animated", "css-only"]
+  },
+  {
+    "slug": "search",
+    "title": "Search",
+    "description": "Friendly illustration with a scanning magnifying glass and a labelled site search form.",
+    "tags": ["light", "illustration", "form", "css-only"]
+  },
+  {
+    "slug": "bilingual-urdu",
+    "title": "Bilingual Urdu and English",
+    "description": "English and right-to-left Urdu side by side on deep green with a geometric star pattern. System fonts only.",
+    "tags": ["dark", "rtl", "bilingual", "css-only"]
+  }
+]
