@@ -1,0 +1,164 @@
+/* 404 · Unplugged
+   An animated SVG: plug and socket keep reaching for each other while sparks fly. */
+
+:root {
+  color-scheme: light;
+  --bg: #fff4e6;
+  --ink: #23263a;
+  --soft: #555a73;
+  --coral: #ff6b5b;
+  --indigo: #4a5bd8;
+  --indigo-dark: #3443b8;
+  --font: "Trebuchet MS", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 2rem 1.25rem;
+  background:
+    radial-gradient(circle at 15% 20%, #ffe3c2 0 12rem, transparent 12rem),
+    radial-gradient(circle at 88% 85%, #ffdcd4 0 10rem, transparent 10rem),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  overflow-x: hidden;
+}
+
+.stage {
+  width: min(100%, 48rem);
+  text-align: center;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+  overflow: visible;
+}
+
+.side {
+  animation: reach-left 3.2s ease-in-out infinite;
+}
+
+.side-right {
+  animation-name: reach-right;
+}
+
+.spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spark 1.6s ease-in-out infinite;
+}
+
+.spark-2 { animation-delay: 0.4s; }
+.spark-3 { animation-delay: 0.8s; }
+
+.badge {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.copy {
+  max-width: 34rem;
+  margin: 1rem auto 2rem;
+  color: var(--soft);
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.95rem 1.7rem;
+  border-radius: 14px;
+  background: var(--indigo-dark);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  box-shadow: 0 6px 0 #232f86;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.button svg {
+  color: #ffd166;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #232f86;
+}
+
+.button:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #232f86;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes reach-left {
+  0%, 100% { transform: translateX(-26px); }
+  45%, 55% { transform: translateX(8px); }
+}
+
+@keyframes reach-right {
+  0%, 100% { transform: translateX(26px); }
+  45%, 55% { transform: translateX(-8px); }
+}
+
+@keyframes spark {
+  0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(45deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

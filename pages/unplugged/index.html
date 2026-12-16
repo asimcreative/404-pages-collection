@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · We came unplugged</title>
+  <meta name="description" content="Error 404: the page you are looking for has come unplugged. Head back to the home page and we will get you reconnected.">
+  <meta name="theme-color" content="#fff4e6">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <svg class="art" viewBox="0 0 800 260" width="800" height="260" role="img" aria-labelledby="art-title">
+      <title id="art-title">A power plug pulled out of its socket, with small sparks in the gap</title>
+      <ellipse cx="400" cy="232" rx="300" ry="12" fill="#23263a" opacity=".08"/>
+
+      <g class="side side-left">
+        <path d="M-600 196H-20C110 196 150 130 250 130H310" fill="none" stroke="#23263a" stroke-width="14" stroke-linecap="round"/>
+        <rect x="292" y="98" width="98" height="64" rx="16" fill="#ff6b5b"/>
+        <rect x="292" y="98" width="30" height="64" rx="12" fill="#e2524a"/>
+        <path d="M338 114v32M354 114v32M370 114v32" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+        <rect x="388" y="111" width="38" height="11" rx="4" fill="#b7bfcc"/>
+        <rect x="388" y="138" width="38" height="11" rx="4" fill="#b7bfcc"/>
+      </g>
+
+      <g class="sparks" fill="#ffb627">
+        <path class="spark spark-1" d="M452 92l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/>
+        <path class="spark spark-2" d="M446 158l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        <path class="spark spark-3" d="M470 128l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/>
+      </g>
+
+      <g class="side side-right">
+        <path d="M1400 70H820C700 70 690 130 600 130H560" fill="none" stroke="#23263a" stroke-width="14" stroke-linecap="round"/>
+        <rect x="484" y="94" width="96" height="72" rx="16" fill="#4a5bd8"/>
+        <rect x="550" y="94" width="30" height="72" rx="12" fill="#3a49b8"/>
+        <rect x="490" y="108" width="20" height="17" rx="5" fill="#1d2140"/>
+        <rect x="490" y="135" width="20" height="17" rx="5" fill="#1d2140"/>
+      </g>
+    </svg>
+
+    <p class="badge">Error 404</p>
+    <h1><span class="sr-only">404: </span>Oops, we came unplugged.</h1>
+    <p class="copy">The page you were trying to reach has lost its connection, or it was never wired up in the first place. Let’s get you back to somewhere with power.</p>
+
+    <!-- Point this link at your home page, for example href="/" -->
+    <a class="button" href="../../">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg>
+      Plug me back in
+    </a>
+  </main>
+</body>
+</html>
