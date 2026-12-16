@@ -1,0 +1,209 @@
+/* 404 · Bouncy
+   Three chunky digits that bounce with squash and stretch. The zero has a face. */
+
+:root {
+  color-scheme: light;
+  --sun: #ffe14d;
+  --ink: #2b1d3a;
+  --soft: #4d3d5c;
+  --pink: #ff4f81;
+  --blue: #3f6dff;
+  --green: #12b58d;
+  --font: "Arial Rounded MT Bold", "Nunito", "Varela Round", "Segoe UI", system-ui, sans-serif;
+  --bounce: 1.4s;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 2rem 1.25rem;
+  background:
+    radial-gradient(circle at 12% 18%, #ffffff80 0 6px, transparent 7px),
+    radial-gradient(circle at 82% 12%, #ff4f8166 0 9px, transparent 10px),
+    radial-gradient(circle at 90% 70%, #3f6dff55 0 7px, transparent 8px),
+    radial-gradient(circle at 8% 80%, #12b58d55 0 10px, transparent 11px),
+    radial-gradient(circle at 50% 120%, #ffc62b 0 40%, transparent 40%),
+    var(--sun);
+  color: var(--ink);
+  font-family: var(--font);
+  overflow-x: hidden;
+}
+
+.playground {
+  width: min(100%, 44rem);
+  text-align: center;
+}
+
+.bouncers {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(0.5rem, 3vw, 1.5rem);
+  height: clamp(13rem, 42vw, 20rem);
+  margin-bottom: 2.5rem;
+}
+
+.slot {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+/* floor shadow that shrinks while the digit is in the air */
+.slot::after {
+  content: "";
+  position: absolute;
+  bottom: -14px;
+  width: 80%;
+  height: 14px;
+  border-radius: 50%;
+  background: rgb(43 29 58 / 0.22);
+  animation: shadow var(--bounce) ease-in-out infinite;
+  animation-delay: inherit;
+}
+
+.ball {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(5.5rem, 20vw, 9rem);
+  height: clamp(6.5rem, 24vw, 11rem);
+  border-radius: 40%;
+  color: #fff;
+  font-size: clamp(4.5rem, 17vw, 8rem);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 5px 0 rgb(0 0 0 / 0.15);
+  transform-origin: 50% 100%;
+  animation: bounce var(--bounce) cubic-bezier(0.3, 0, 0.4, 1) infinite;
+}
+
+.ball-1 { background: var(--pink); box-shadow: inset 0 -10px 0 #d63063; }
+.ball-2 { border-radius: 50%; background: var(--blue); box-shadow: inset 0 -10px 0 #2a4fd6; color: transparent; text-shadow: none; animation-delay: 0.18s; }
+.ball-3 { background: var(--green); box-shadow: inset 0 -10px 0 #0b8f6f; animation-delay: 0.36s; }
+
+.slot:nth-child(1) { animation-delay: 0s; }
+.slot:nth-child(2) { animation-delay: 0.18s; }
+.slot:nth-child(3) { animation-delay: 0.36s; }
+
+/* the zero is a face: eyes and a little "o" mouth */
+.eye {
+  position: absolute;
+  top: 34%;
+  width: 16%;
+  height: 16%;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 3px 3px 0 4px var(--ink);
+  animation: look 2.8s ease-in-out infinite;
+}
+
+.eye-l { left: 24%; }
+.eye-r { right: 24%; }
+
+.mouth {
+  position: absolute;
+  bottom: 24%;
+  left: 50%;
+  width: 18%;
+  height: 16%;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translateX(-50%);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 5.5vw, 3rem);
+  line-height: 1.1;
+}
+
+.copy {
+  max-width: 32rem;
+  margin: 1rem auto 2rem;
+  color: var(--soft);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.button {
+  display: inline-block;
+  padding: 1rem 2rem;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 1.1rem;
+  text-decoration: none;
+  box-shadow: 0 6px 0 var(--ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.button:hover {
+  animation: wobble 0.6s ease-in-out;
+}
+
+.button:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.button:focus-visible {
+  outline: 4px solid var(--pink);
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0) scale(1.18, 0.8); }
+  12% { transform: translateY(-12%) scale(0.9, 1.1); }
+  50% { transform: translateY(-70%) scale(1, 1); }
+  88% { transform: translateY(-6%) scale(0.95, 1.06); }
+}
+
+@keyframes shadow {
+  0%, 100% { transform: scaleX(1.1); opacity: 1; }
+  50% { transform: scaleX(0.5); opacity: 0.4; }
+}
+
+@keyframes look {
+  0%, 40%, 100% { box-shadow: inset 3px 3px 0 4px var(--ink); }
+  50%, 90% { box-shadow: inset -3px 3px 0 4px var(--ink); }
+}
+
+@keyframes wobble {
+  25% { transform: rotate(-4deg) scale(1.05); }
+  50% { transform: rotate(3deg) scale(1.05); }
+  75% { transform: rotate(-2deg) scale(1.02); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
