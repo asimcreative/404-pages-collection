@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · RouteNotFoundError</title>
+  <meta name="description" content="404: this route is not defined. Read the stack trace if you like, then check out the home page instead.">
+  <meta name="theme-color" content="#ecebf7">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="layout">
+    <header class="intro">
+      <p class="eyebrow">HTTP 404 · RouteNotFoundError</p>
+      <h1><span class="sr-only">404: </span>This route is <span class="squiggle">undefined</span>.</h1>
+      <p class="copy">The page you requested does not exist in this build. It may have been refactored away, renamed, or it is still sitting in someone’s feature branch.</p>
+      <div class="actions">
+        <!-- Point this link at your home page, for example href="/" -->
+        <a class="button" href="../../"><span class="mono">$ git checkout</span> home <span class="sr-only">(go to the home page)</span></a>
+      </div>
+    </header>
+
+    <section class="editor" aria-label="Error details shown in a code editor">
+      <div class="tabs" aria-hidden="true">
+        <span class="tab active"><span class="file-dot"></span>response.json</span>
+        <span class="tab">router.js</span>
+        <span class="tab missing">this-page.html</span>
+      </div>
+
+      <div class="body">
+        <ul class="explorer" aria-label="Project files">
+          <li class="folder">src</li>
+          <li>index.html</li>
+          <li>about.html</li>
+          <li>contact.html</li>
+          <li class="missing">this-page.html <span class="sr-only">(missing)</span></li>
+          <li class="folder">assets</li>
+        </ul>
+
+<pre class="code"><code><span class="line"><span class="c">// GET /this-page</span></span>
+<span class="line"><span class="p">{</span></span>
+<span class="line">  <span class="k">"status"</span><span class="p">:</span> <span class="n">404</span><span class="p">,</span></span>
+<span class="line">  <span class="k">"error"</span><span class="p">:</span> <span class="s">"Not Found"</span><span class="p">,</span></span>
+<span class="line">  <span class="k">"message"</span><span class="p">:</span> <span class="s">"No route matches this URL"</span><span class="p">,</span></span>
+<span class="line">  <span class="k">"suggestions"</span><span class="p">: [</span></span>
+<span class="line">    <span class="s">"Check the address for typos"</span><span class="p">,</span></span>
+<span class="line">    <span class="s">"Go back to the home page"</span></span>
+<span class="line">  <span class="p">],</span></span>
+<span class="line">  <span class="k">"blame"</span><span class="p">:</span> <span class="b">null</span></span>
+<span class="line"><span class="p">}</span><span class="cursor" aria-hidden="true"></span></span></code></pre>
+      </div>
+
+      <div class="problems">
+        <p class="problems-title" aria-hidden="true">Problems <span class="count">1</span></p>
+        <p class="trace"><span class="err" aria-hidden="true">&#10006;</span> Uncaught RouteNotFoundError: /this-page is not defined<br>
+          <span class="at">&nbsp;&nbsp;at Router.resolve (router.js:404:4)</span><br>
+          <span class="at">&nbsp;&nbsp;at Visitor.click (link.js:1:1)</span></p>
+      </div>
+
+      <div class="status" aria-hidden="true">
+        <span>&#9095; main</span>
+        <span>&#10006; 1 &nbsp;&#9888; 0</span>
+        <span class="right">Ln 404, Col 4</span>
+        <span>UTF-8</span>
+        <span>JSON</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
