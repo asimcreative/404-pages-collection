@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Built by scripts/build.mjs from gallery/template.html, collection.json and pages/. Edit those sources and run npm run build. -->
   <title>404 Pages Collection: 12 Creative HTML and CSS Error Pages</title>
-  <meta name="description" content="Twelve free, creative and accessible 404 error page templates in plain HTML and CSS: glitch, space, terminal, retro game, map, bilingual Urdu and more. Live previews and copy buttons.">
+  <meta name="description" content="Free, accessible 404 error page templates in plain HTML and CSS: glitch, space, terminal, retro game, bilingual Urdu and more. Preview and copy.">
   <link rel="canonical" href="https://asimcreative.github.io/404-pages-collection/">
   <meta name="author" content="Muhammad Asim Saleem">
   <meta name="theme-color" content="#fbf7f2" media="(prefers-color-scheme: light)">
@@ -16,9 +16,89 @@
   <meta property="og:description" content="Free, accessible 404 error page templates in plain HTML and CSS. Preview each one live and copy the code in one click.">
   <meta property="og:url" content="https://asimcreative.github.io/404-pages-collection/">
   <meta property="og:locale" content="en_US">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://raw.githubusercontent.com/asimcreative/404-pages-collection/main/docs/screenshot.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="The 404 Pages Collection gallery with live previews of the error pages">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/asimcreative/404-pages-collection/main/docs/screenshot.png">
   <meta name="twitter:title" content="404 Pages Collection: 12 Creative HTML and CSS Error Pages">
   <meta name="twitter:description" content="Free, accessible 404 error page templates in plain HTML and CSS with live previews and copy buttons.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "404 Pages Collection",
+        "url": "https://asimcreative.github.io/404-pages-collection/",
+        "description": "{{COUNT}} free, accessible 404 error page templates in plain HTML and CSS, each a self-contained folder you can drop into any site.",
+        "codeRepository": "https://github.com/asimcreative/404-pages-collection",
+        "programmingLanguage": [
+          "HTML",
+          "CSS"
+        ],
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "image": "https://raw.githubusercontent.com/asimcreative/404-pages-collection/main/docs/screenshot.png",
+        "author": {
+          "@type": "Person",
+          "name": "Muhammad Asim Saleem",
+          "url": "https://www.asimsaleem.dev",
+          "sameAs": [
+            "https://github.com/asimcreative",
+            "https://www.linkedin.com/in/asimcreative/"
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are these 404 pages free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The collection is MIT licensed, so you can use the pages in personal and commercial projects. A link back is appreciated but not required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I use one as my website's 404 page?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Click Copy single file on a card, save the result as 404.html and point its home link at your site. GitHub Pages, Netlify and Vercel pick up a 404.html automatically; on Apache use ErrorDocument 404 /404.html and on Nginx use error_page 404 /404.html;."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do the pages need JavaScript, a framework or a CDN?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The pages are plain HTML and CSS with no frameworks, web fonts or external requests. Only the Terminal page uses a small script.js for its typed commands."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the 404 pages accessible?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every page has a single h1 that announces the error, a clear home link, visible focus styles, text contrast that meets WCAG AA and a reduced-motion fallback that switches animations off."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will search engines index the error page?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Each page includes a robots noindex meta tag, so search engines do not index the 404 page itself."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="gallery/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="gallery/gallery.css">
   <script src="gallery/gallery.js" defer></script>
@@ -42,9 +122,11 @@
 
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <p class="eyebrow">Free and open source · MIT</p>
-      <h1 id="hero-title">404 pages people <em>actually</em> enjoy getting lost on.</h1>
-      <p class="lead">{{COUNT}} creative, accessible error pages in plain HTML and modern CSS. Each one is a self-contained folder: preview it live, copy the code, point the home link at your site and you are done.</p>
+      <div class="hero-text">
+        <p class="eyebrow">Free and open source · MIT</p>
+        <h1 id="hero-title">404 pages people <em>actually</em> enjoy getting lost on.</h1>
+        <p class="lead">{{COUNT}} creative, accessible error pages in plain HTML and modern CSS. Each one is a self-contained folder: preview it live, copy the code, point the home link at your site and you are done.</p>
+      </div>
       <ul class="facts" aria-label="Collection facts">
         <li><strong>{{COUNT}}</strong> pages</li>
         <li><strong>0</strong> dependencies</li>
@@ -84,6 +166,36 @@
           <p>Save it as <code>404.html</code>. GitHub Pages and Netlify pick it up automatically; Apache uses <code>ErrorDocument 404 /404.html</code> and Nginx uses <code>error_page 404 /404.html;</code>.</p>
         </li>
       </ol>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="about-title">
+      <div class="about-intro">
+        <h2 id="about-title">About this collection</h2>
+        <p>The 404 Pages Collection is a free, open-source set of {{COUNT}} custom 404 error page templates for web developers and site owners who want a friendlier "page not found" screen. Each page is plain HTML and CSS in its own folder, works without a build step and can be copied as one file. Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>.</p>
+      </div>
+      <h2 class="faq-title">Frequently asked questions</h2>
+      <div class="faq">
+        <div class="faq-item">
+          <h3>Are these 404 pages free to use?</h3>
+          <p>Yes. The collection is MIT licensed, so you can use the pages in personal and commercial projects. A link back is appreciated but not required.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I use one as my website&#x27;s 404 page?</h3>
+          <p>Click Copy single file on a card, save the result as <code>404.html</code> and point its home link at your site. GitHub Pages, Netlify and Vercel pick up a <code>404.html</code> automatically; on Apache use <code>ErrorDocument 404 /404.html</code> and on Nginx use <code>error_page 404 /404.html;</code>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Do the pages need JavaScript, a framework or a CDN?</h3>
+          <p>No. The pages are plain HTML and CSS with no frameworks, web fonts or external requests. Only the Terminal page uses a small <code>script.js</code> for its typed commands.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Are the 404 pages accessible?</h3>
+          <p>Every page has a single <code>h1</code> that announces the error, a clear home link, visible focus styles, text contrast that meets WCAG AA and a reduced-motion fallback that switches animations off.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Will search engines index the error page?</h3>
+          <p>No. Each page includes a robots noindex meta tag, so search engines do not index the 404 page itself.</p>
+        </div>
+      </div>
     </section>
   </main>
 

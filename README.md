@@ -1,6 +1,6 @@
-# 404 Pages Collection
+# 404 Pages Collection: free HTML and CSS 404 error page templates
 
-**Twelve creative, accessible 404 error pages in plain HTML and modern CSS. Copy one, point the home link at your site, done.**
+The 404 Pages Collection is a free, open-source set of twelve creative, accessible 404 error page templates in plain HTML and modern CSS for web developers and site owners. Copy one, point the home link at your site and use it as your `404.html`. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-c42f37.svg)](LICENSE)
 ![Pages: 12](https://img.shields.io/badge/pages-12-1d1a22.svg)
@@ -8,6 +8,10 @@
 [![CI](https://github.com/asimcreative/404-pages-collection/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/404-pages-collection/actions/workflows/ci.yml)
 
 **Live demo:** https://asimcreative.github.io/404-pages-collection/
+
+**Get the code:** `git clone https://github.com/asimcreative/404-pages-collection.git` or copy any page straight from the gallery.
+
+![The 404 Pages Collection gallery showing the Glitch, Lost in Space and Terminal error pages with copy buttons](docs/screenshot.png)
 
 Every page is a self-contained folder with an `index.html` and a `style.css` (plus a small `script.js` for the terminal page). No frameworks, no CDN, no web fonts, no tracking and no external requests of any kind. All illustrations are inline SVG or pure CSS.
 
@@ -28,7 +32,13 @@ Every page is a self-contained folder with an `index.html` and a `style.css` (pl
 | 11 | [Search](https://asimcreative.github.io/404-pages-collection/pages/search/) | Magnifier illustration and a labelled search form | No |
 | 12 | [Bilingual Urdu and English](https://asimcreative.github.io/404-pages-collection/pages/bilingual-urdu/) | Side-by-side LTR and RTL text, geometric pattern | No |
 
-## What every page includes
+## Features
+
+- Twelve self-contained 404 pages: glitch, space, terminal, editorial, animated plug, retro game, map, developer, bouncy, gradient, search and bilingual Urdu/English.
+- A live gallery with previews, tag filters and copy buttons for the HTML, CSS, JavaScript or a single inlined file.
+- Plain HTML and CSS with zero dependencies and zero external requests; only the Terminal page uses JavaScript.
+
+Every page also includes:
 
 - A single `<h1>` that announces the error to screen readers, even when the big number is decorative.
 - A clear link back to the home page, with a comment above it showing where to change the URL.
@@ -113,6 +123,32 @@ The tests check that every page:
 The pages use modern CSS that works in the current versions of Chrome, Edge, Firefox and Safari (desktop and mobile): custom properties, grid, `clamp()`, `inset`, `aspect-ratio`, `dvh` units with a `vh` fallback and `backdrop-filter` (the gradient and map pages still look fine without it). Older browsers get a readable page with a working home link, just without some of the effects.
 
 The Urdu page uses system fonts only. It looks best with a Nastaliq font such as Noto Nastaliq Urdu or Jameel Noori Nastaleeq installed and falls back to Naskh-style fonts that ship with Windows, macOS, Android and iOS.
+
+## FAQ
+
+### Are these 404 pages free to use?
+
+Yes. The collection is MIT licensed, so you can use the pages in personal and commercial projects. A link back is appreciated but not required.
+
+### How do I use one as my website's 404 page?
+
+Click **Copy single file** on a card in the gallery, save it as `404.html` and point its home link at your site. GitHub Pages, Netlify and Vercel pick up a `404.html` automatically; Apache and Nginx need one line of config (see [Tell your server about it](#tell-your-server-about-it)).
+
+### Do the pages need JavaScript, a framework or a CDN?
+
+No. The pages are plain HTML and CSS with no frameworks, web fonts or external requests. Only the Terminal page uses a small `script.js` for its typed commands.
+
+### Are the 404 pages accessible?
+
+Every page has a single `<h1>` that announces the error, a clear home link, visible focus styles, text contrast that meets WCAG AA and a reduced-motion fallback that switches animations off.
+
+### Will search engines index the error page?
+
+No. Each page includes `<meta name="robots" content="noindex">`, so search engines do not index the 404 page itself.
+
+### Is there an Urdu 404 page?
+
+Yes. The Bilingual Urdu and English page shows side-by-side LTR and RTL text and uses system fonts only, so it needs no web font download.
 
 ## Contributing
 
