@@ -5,6 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-c42f37.svg)](LICENSE)
 ![Pages: 12](https://img.shields.io/badge/pages-12-1d1a22.svg)
 ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-1f8a4c.svg)
+[![CI](https://github.com/asimcreative/404-pages-collection/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/404-pages-collection/actions/workflows/ci.yml)
 
 **Live demo:** https://asimcreative.github.io/404-pages-collection/
 
@@ -87,7 +88,7 @@ location = /404.html {
 
 ## Local development
 
-You need Node.js 18 or newer. Nothing is needed to view the pages themselves; they work straight from disk.
+You need Node.js 22.22+ or 24.8+ for the build and tests (CI runs them on Node 22 and 24). Nothing is needed to view the pages themselves; they work straight from disk.
 
 ```bash
 npm install     # installs html-validate for the tests
