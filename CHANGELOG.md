@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Terminal page: `back` printed "Going back..." and then did nothing when the 404 was opened in a new tab or from a bookmark; it now says there is no previous page and suggests `cd ~`. `cd` with any other path (such as `cd ..`) answered "command not found: cd" right after `help` listed `cd`; it now answers "no such file or directory".
+
 ## 1.0.0 - 2026-12-16
 
 ### Added

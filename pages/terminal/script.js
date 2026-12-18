@@ -73,6 +73,11 @@
       output.replaceChildren();
     },
     back() {
+      // A 404 opened in a new tab or from a bookmark has nowhere to go back to.
+      if (history.length <= 1) {
+        print('No previous page in this tab. Type <kbd>cd ~</kbd> to go home.', 'bad');
+        return;
+      }
       print('Going back...', 'ok');
       history.back();
     },
@@ -91,6 +96,10 @@
     if (!value) return;
     const [name] = value.split(/\s+/);
     if (/^(cd(\s+(~|\/))?|home|exit)$/.test(value)) return commands.home();
+    if (name === 'cd') {
+      print(`cd: no such file or directory: ${escapeHtml(value.slice(2).trim())}. Only <kbd>cd ~</kbd> works here.`, 'bad');
+      return;
+    }
     if (name === 'sudo') return commands.sudo();
     if (Object.hasOwn(commands, name) && name !== 'home') return commands[name]();
     print(`command not found: ${escapeHtml(name)}. Type <kbd>help</kbd> for a list.`, 'bad');
