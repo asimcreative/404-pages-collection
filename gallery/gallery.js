@@ -81,6 +81,7 @@
       card.hidden = !match;
       if (match) shown += 1;
     });
-    status.textContent = tag ? `Showing ${shown} pages tagged ${tag}` : `Showing all ${shown} pages`;
+    const pages = shown === 1 ? 'page' : 'pages';
+    status.textContent = tag ? `Showing ${shown} ${pages} tagged ${tag}` : `Showing all ${shown} ${pages}`;
   });
 })();

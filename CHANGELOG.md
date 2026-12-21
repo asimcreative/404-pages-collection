@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Fixed
 
 - Terminal page: `back` printed "Going back..." and then did nothing when the 404 was opened in a new tab or from a bookmark; it now says there is no previous page and suggests `cd ~`. `cd` with any other path (such as `cd ..`) answered "command not found: cd" right after `help` listed `cd`; it now answers "no such file or directory".
+- Gallery: the tag filters told screen readers "Showing 1 pages tagged rtl" for a tag with a single page. It now says "1 page". The filters are covered by tests.
 
 ## 1.0.0 - 2026-12-16
 
