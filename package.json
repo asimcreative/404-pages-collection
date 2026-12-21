@@ -1,6 +1,6 @@
 {
   "name": "404-pages-collection",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Twelve creative, accessible 404 error pages in plain HTML and modern CSS. Each one is a self-contained folder you can drop into any site. No frameworks, no CDN, no external requests.",
   "private": true,
   "type": "module",
