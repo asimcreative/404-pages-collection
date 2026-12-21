@@ -154,7 +154,8 @@ kbd {
 }
 
 .prompt input:focus {
-  outline: none;
+  /* The ring is a box-shadow below; this outline only shows in Windows high contrast mode. */
+  outline: 2px solid transparent;
 }
 
 .prompt input:focus-visible,

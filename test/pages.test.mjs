@@ -77,6 +77,8 @@ for (const { slug } of items) {
 
     await t.test('styles keyboard focus and respects reduced motion', () => {
       assert.match(css, /:focus-visible/, 'no :focus-visible style');
+      // Forced colors (Windows high contrast) drop box-shadow, so a removed outline leaves no focus indicator.
+      assert.doesNotMatch(css, /outline(-style|-width)?\s*:\s*(none|0)\b/, 'use "outline: 2px solid transparent" instead of removing the outline');
       if (/@keyframes|animation\s*:/.test(css)) {
         assert.match(css, /@media \(prefers-reduced-motion: reduce\)/, 'animates without a reduced-motion fallback');
       }
