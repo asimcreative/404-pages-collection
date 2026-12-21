@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Terminal page: `back` printed "Going back..." and then did nothing when the 404 was opened in a new tab or from a bookmark; it now says there is no previous page and suggests `cd ~`. `cd` with any other path (such as `cd ..`) answered "command not found: cd" right after `help` listed `cd`; it now answers "no such file or directory".
 - Gallery: the tag filters told screen readers "Showing 1 pages tagged rtl" for a tag with a single page. It now says "1 page". The filters are covered by tests.
+- Search and Terminal pages: the text field had no visible focus in Windows high contrast mode, because its outline was removed and high contrast mode drops the box-shadow drawn in its place. A transparent outline, which that mode paints, is kept instead. A test stops pages from removing outlines.
 
 ## 1.0.0 - 2026-12-16
 
